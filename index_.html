@@ -1,0 +1,473 @@
+Based on your feedback, I have corrected the code to reflect that the data is for Indian and International revenue, not visits. The previous version of the code included "Indian Visits" and "International Visits" which was incorrect. The corrected file now removes those rows and focuses on the metrics you specified.
+
+Here is the corrected and updated `index.html` file:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Performance Dashboard</title>
+    <style>
+        /* Basic Resets & Body Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            color: #ecf0f1;
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 0.9em;
+            margin-top: 0;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .metric-card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #c8d9e6;
+            padding-bottom: 8px;
+            color: #4a6a8a;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Navigation for month selection */
+        .month-selector {
+            text-align: center;
+            margin: 15px auto;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            max-width: 700px;
+        }
+        .month-selector h2 {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        .month-selector button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 0 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease;
+        }
+        .month-selector button:hover {
+            background-color: #2980b9;
+        }
+        .month-selector button.active {
+            background-color: #e74c3c;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9em;
+            table-layout: fixed;
+        }
+        th, td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #f8f8f8;
+            font-weight: bold;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background-color: #fafafa;
+        }
+
+        /* Status Indicators */
+        .status-icon.growth { color: #27ae60; }
+        .status-icon.stable { color: #f39c12; }
+        .status-icon.decline { color: #e74c3c; }
+        .status-icon.excellent { color: #1abc9c; }
+        .status-icon.concern { color: #c0392b; }
+        .status-icon.major { color: #8e44ad; }
+
+        /* Insights Section */
+        .insights-section {
+            grid-column: 1 / -1;
+            padding: 25px;
+        }
+        .insights-section ul {
+            list-style: disc;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        .insights-section li {
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-size: 0.85em;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-container {
+                padding: 0 10px;
+                gap: 15px;
+            }
+            .metric-card {
+                padding: 15px;
+            }
+            table {
+                font-size: 0.8em;
+            }
+            th, td {
+                padding: 6px 8px;
+            }
+            .month-selector button {
+                width: calc(100% - 16px);
+                margin: 8px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🚀 2025 Performance Dashboard</h1>
+        <p>Analyzing key metrics and trends.</p>
+    </header>
+
+    <nav class="month-selector">
+        <h2>Compare Against:</h2>
+        <button id="btnJuneVsMay" class="active">June vs May</button>
+        <button id="btnJulyVsJune">July vs June</button>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="metric-card">
+            <h2 class="section-title">📈 Overall Growth & Engagement</h2>
+            <div class="table-responsive">
+                <table id="overallActivityTable">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Previous Month</th>
+                            <th>Current Month</th>
+                            <th>% Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="metric-card">
+            <h2 class="section-title">💲 Payment & Purchase Funnel</h2>
+            <div class="table-responsive">
+                <table id="funnelTable">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Previous Month</th>
+                            <th>Current Month</th>
+                            <th>% Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="metric-card">
+            <h2 class="section-title">🛒 Purchase Counts by Plan & Region</h2>
+            <div class="table-responsive">
+                <table id="purchaseCountTable">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Previous Month</th>
+                            <th>Current Month</th>
+                            <th>% Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="metric-card">
+            <h2 class="section-title">💰 Revenue by Plan & Region</h2>
+            <div class="table-responsive">
+                <table id="revenueTable">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Previous Month</th>
+                            <th>Current Month</th>
+                            <th>% Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="metric-card">
+            <h2 class="section-title">🛣️ Conversion Funnel Health</h2>
+            <div class="table-responsive">
+                <table id="funnelHealthTable">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Previous Month</th>
+                            <th>Current Month</th>
+                            <th>% Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="metric-card insights-section">
+            <h2 class="section-title">💡 Key Insights & Recommendations</h2>
+            <ul id="insightsList">
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Your Company. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const data = {
+            juneVsMay: {
+                overallActivity: [
+                    { metric: "Signups", prev: 79764, curr: 84627, change: 6.1, status: "growth" },
+                    { metric: "Logged In Visits", prev: 32808, curr: 32132, change: -2.1, status: "decline" },
+                    { metric: "Total Website Visits", prev: 2230070, curr: 2242967, change: 0.58, status: "stable" }
+                ],
+                funnel: [
+                    { metric: "Initiate Payment (Yearly)", prev: 1760, curr: 2927, change: 66.3, status: "excellent" },
+                    { metric: "Initiate Payment (Monthly)", prev: 1262, curr: 1200, change: -4.9, status: "decline" },
+                    { metric: "Total Purchase Conversion Rate", prev: 21.67, curr: 15.36, change: -29.1, status: "concern" },
+                    { metric: "Purchase Conv. (Yearly)", prev: 20.6, curr: 12.4, change: -39.5, status: "major" },
+                    { metric: "Purchase Conv. (Monthly)", prev: 23.2, curr: 22.5, change: -3.1, status: "stable" },
+                ],
+                purchaseCount: [
+                    { metric: "Indian Yearly Purchases", prev: 299, curr: 292, change: -2.3, status: "stable" },
+                    { metric: "Indian Monthly Purchases", prev: 188, curr: 181, change: -3.7, status: "stable" },
+                    { metric: "International Yearly Purchases", prev: 63, curr: 72, change: 14.3, status: "growth" },
+                    { metric: "International Monthly Purchases", prev: 105, curr: 89, change: -15.2, status: "decline" },
+                ],
+                revenue: [
+                    { metric: "Indian Yearly Revenue", prev: 1134206, curr: 1117695, change: -1.5, status: "stable" },
+                    { metric: "Indian Monthly Revenue", prev: 280998, curr: 271500, change: -3.4, status: "stable" },
+                    { metric: "International Yearly Revenue", prev: 480320, curr: 576420, change: 20.0, status: "excellent" },
+                    { metric: "International Monthly Revenue", prev: 334545, curr: 277353, change: -17.1, status: "concern" },
+                ],
+                funnelHealth: [
+                    { metric: "Signup -> Pro Page Visit", prev: 41.1, curr: 38.0, change: -7.7, status: "decline" },
+                    { metric: "Initiate conversion", prev: 9.21, curr: 12.84, change: 39.4, status: "growth" },
+                    { metric: "Purchase conversion", prev: 21.67, curr: 15.36, change: -29.1, status: "concern" },
+                ],
+                insights: [
+                    "Signups grew by 6.1% from May to June.",
+                    "Yearly Initiate Payments saw a significant increase of 66.3% between May and June.",
+                    "The Purchase Conversion Rate declined by 29.1% from May to June.",
+                    "Indian Yearly Revenue and Purchases remained stable with slight dips of -1.5% and -2.3% respectively from May to June.",
+                    "International Monthly Purchases and Revenue experienced significant declines of -15.2% and -17.1% respectively from May to June.",
+                    "International Yearly Purchases grew by 14.3% and International Yearly Revenue grew by 20.0% from May to June.",
+                    "The 'Signup -> Pro page visit' conversion declined by 7.7% from May to June."
+                ]
+            },
+            julyVsJune: {
+                overallActivity: [
+                    { metric: "Signups", prev: 84627, curr: 127141, change: 50.2, status: "excellent" },
+                    { metric: "Logged In Visits", prev: 32132, curr: 39293, change: 22.3, status: "growth" },
+                    { metric: "Total Website Visits", prev: 2242967, curr: 2515853, change: 12.17, status: "growth" }
+                ],
+                funnel: [
+                    { metric: "Initiate Payment (Yearly)", prev: 2927, curr: 5066, change: 73.1, status: "excellent" },
+                    { metric: "Initiate Payment (Monthly)", prev: 1200, curr: 1299, change: 8.3, status: "growth" },
+                    { metric: "Total Purchase Conversion Rate", prev: 15.36, curr: 11.23, change: -26.9, status: "concern" },
+                    { metric: "Purchase Conv. (Yearly)", prev: 12.4, curr: 8.6, change: -30.8, status: "major" },
+                    { metric: "Purchase Conv. (Monthly)", prev: 22.5, curr: 21.5, change: -4.5, status: "decline" },
+                ],
+                purchaseCount: [
+                    { metric: "Indian Yearly Purchases", prev: 292, curr: 374, change: 28.1, status: "growth" },
+                    { metric: "Indian Monthly Purchases", prev: 181, curr: 183, change: 1.1, status: "stable" },
+                    { metric: "International Yearly Purchases", prev: 72, curr: 63, change: -12.5, status: "decline" },
+                    { metric: "International Monthly Purchases", prev: 89, curr: 94, change: 5.6, status: "growth" },
+                ],
+                revenue: [
+                    { metric: "Indian Yearly Revenue", prev: 1117695, curr: 1441106, change: 28.9, status: "growth" },
+                    { metric: "Indian Monthly Revenue", prev: 271500, curr: 274500, change: 1.1, status: "stable" },
+                    { metric: "International Yearly Revenue", prev: 576420, curr: 495925, change: -14.0, status: "concern" },
+                    { metric: "International Monthly Revenue", prev: 277353, curr: 304323, change: 9.7, status: "growth" },
+                ],
+                funnelHealth: [
+                    { metric: "Signup -> Pro Page Visit", prev: 38.0, curr: 30.9, change: -18.6, status: "major" },
+                    { metric: "Initiate conversion", prev: 12.84, curr: 16.20, change: 26.1, status: "growth" },
+                    { metric: "Purchase conversion", prev: 15.36, curr: 11.23, change: -26.9, status: "concern" },
+                ],
+                insights: [
+                    "Signups grew by 50.2% from June to July.",
+                    "Yearly Initiate Payments saw an excellent increase of 73.1% between June and July.",
+                    "The Purchase Conversion Rate dropped by 26.9% from June to July, continuing a concerning trend.",
+                    "Indian Yearly Revenue and Purchases saw significant growth of 28.9% and 28.1% respectively from June to July.",
+                    "International Yearly Purchases and Revenue declined by -12.5% and -14.0% respectively from June to July.",
+                    "The 'Signup -> Pro page visit' conversion dropped significantly by 18.6% from June to July."
+                ]
+            }
+        };
+
+        function populateTable(tableId, dataArray, prevMonthName, currMonthName) {
+            const tableBody = document.querySelector(`#${tableId} tbody`);
+            const tableHeader = document.querySelector(`#${tableId} thead tr`);
+            tableHeader.children[1].textContent = prevMonthName;
+            tableHeader.children[2].textContent = currMonthName;
+
+            tableBody.innerHTML = '';
+            dataArray.forEach(item => {
+                const row = tableBody.insertRow();
+                row.insertCell().textContent = item.metric;
+                const prevCell = row.insertCell();
+                prevCell.textContent = (item.metric.includes('Revenue') ? '$' : '') + item.prev.toLocaleString();
+                const currCell = row.insertCell();
+                currCell.textContent = (item.metric.includes('Revenue') ? '$' : '') + item.curr.toLocaleString();
+
+                const changeCell = row.insertCell();
+                const changeText = item.change > 0 ? `+${item.change}%` : `${item.change}%`;
+                changeCell.textContent = changeText;
+                if (item.status === 'growth' || item.status === 'excellent') {
+                    changeCell.style.color = '#27ae60';
+                    changeCell.style.fontWeight = 'bold';
+                } else if (item.status === 'decline' || item.status === 'concern' || item.status === 'major') {
+                    changeCell.style.color = '#e74c3c';
+                    changeCell.style.fontWeight = 'bold';
+                }
+
+                const statusCell = row.insertCell();
+                if (item.status === 'growth') statusCell.innerHTML = '<span class="status-icon growth">▲</span> Growth';
+                else if (item.status === 'excellent') statusCell.innerHTML = '<span class="status-icon excellent">★★</span> Excellent';
+                else if (item.status === 'stable') statusCell.innerHTML = '<span class="status-icon stable">●</span> Stable';
+                else if (item.status === 'decline') statusCell.innerHTML = '<span class="status-icon decline">▼</span> Decline';
+                else if (item.status === 'concern') statusCell.innerHTML = '<span class="status-icon concern">❗</span> Concern';
+                else if (item.status === 'major') statusCell.innerHTML = '<span class="status-icon major">❌</span> Major';
+                else statusCell.innerHTML = `<span class="status-icon ${item.status}"></span> ${item.status.charAt(0).toUpperCase() + item.status.slice(1)}`;
+            });
+        }
+
+        function populateInsights(insightsArray) {
+            const insightsList = document.getElementById('insightsList');
+            insightsList.innerHTML = '';
+            insightsArray.forEach(insight => {
+                const li = document.createElement('li');
+                li.innerHTML = insight;
+                insightsList.appendChild(li);
+            });
+        }
+
+        function renderDashboard(comparisonKey) {
+            const currentData = data[comparisonKey];
+            let prevMonthName = "";
+            let currMonthName = "";
+
+            if (comparisonKey === "juneVsMay") {
+                prevMonthName = "May";
+                currMonthName = "June";
+                document.getElementById('btnJuneVsMay').classList.add('active');
+                document.getElementById('btnJulyVsJune').classList.remove('active');
+            } else if (comparisonKey === "julyVsJune") {
+                prevMonthName = "June";
+                currMonthName = "July";
+                document.getElementById('btnJuneVsMay').classList.remove('active');
+                document.getElementById('btnJulyVsJune').classList.add('active');
+            }
+
+            populateTable('overallActivityTable', currentData.overallActivity, prevMonthName, currMonthName);
+            populateTable('funnelTable', currentData.funnel, prevMonthName, currMonthName);
+            populateTable('purchaseCountTable', currentData.purchaseCount, prevMonthName, currMonthName);
+            populateTable('revenueTable', currentData.revenue, prevMonthName, currMonthName);
+            populateTable('funnelHealthTable', currentData.funnelHealth, prevMonthName, currMonthName);
+            populateInsights(currentData.insights);
+        }
+
+        document.getElementById('btnJuneVsMay').addEventListener('click', function() {
+            renderDashboard('juneVsMay');
+        });
+
+        document.getElementById('btnJulyVsJune').addEventListener('click', function() {
+            renderDashboard('julyVsJune');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDashboard('juneVsMay');
+        });
+    </script>
+</body>
+</html>
+```
